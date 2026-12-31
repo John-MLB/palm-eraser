@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>手掌板擦實測・雙部位版｜BenQ RE8603</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--paper:#f1f5f3;--line:#d2e0dd;--ink:#102f36;--muted:#47646b;--green:#006759;--wash:#d7f5e8;--gold:#955216;--gap:clamp(10px,1.5vmin,30px);font-size:clamp(16px, min(2.1vh,1.35vw),46px);color:var(--ink);background:var(--paper);font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0;user-select:none;overscroll-behavior:none}
+main{width:100%;height:100vh;height:100dvh;min-height:31rem;display:flex;flex-direction:column;gap:var(--gap);padding:var(--gap) 2vw calc(var(--gap)*1.2)}
+header,footer,nav,.line,.tools,.readout,.row,.titlebar{display:flex;align-items:center;gap:var(--gap)}
+header{padding-bottom:.2rem}h1,h2,p{margin:0}
+h1{font-size:1.5rem;letter-spacing:.035em}h2{font-size:1.6rem;line-height:1.35}
+p{line-height:1.5;color:var(--muted);font-size:1.04rem}
+header small{font-size:.93rem;color:var(--muted);border-left:1px solid #b6ceca;padding-left:var(--gap)}
+#mark{background:var(--green);border-radius:.82rem;display:grid;place-items:center;width:2.65rem;height:2.65rem;color:white}
+svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#mark svg{width:1.9rem;height:1.9rem}
+button{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.5rem 1.15rem;min-height:3rem;background:white;border:1px solid #b5ceca;border-radius:.8rem;color:var(--ink);font:inherit;font-weight:650;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+button:focus-visible{outline:.18rem solid #1582d2;outline-offset:.12rem}
+@media(hover:hover){button:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--green)}}
+button:active:not(:disabled){transform:translateY(2px)}
+button:disabled{cursor:default;opacity:.48}
+button.strong{background:var(--green);border-color:var(--green);color:white;padding-inline:1.75rem}
+button.quiet{background:transparent;border-color:transparent;color:var(--muted);padding-inline:.6rem}
+header button{min-height:2.55rem;font-size:.93rem}
+.push{margin-left:auto}
+section{display:flex;flex-direction:column;gap:var(--gap);flex:1;min-height:0}
+[hidden]{display:none!important}
+nav{gap:.65rem}
+nav button{justify-content:flex-start;flex:1;font-size:1.08rem;padding-inline:.85rem;min-height:3.45rem}
+nav button[aria-current=step]{border-color:var(--green);box-shadow:inset 0 0 0 .075rem var(--green);background:var(--wash);color:#004e44}
+nav button:nth-child(3){flex:1.32}nav small{font-weight:500;margin-left:auto;font-size:.86rem;color:var(--muted)}
+.num{border-radius:100%;font-size:.93rem;min-width:1.9em;height:1.9em;display:inline-grid;place-items:center;background:var(--paper);color:var(--muted)}
+[aria-current=step] .num,.complete .num{background:var(--green);color:white}
+.panel{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:1.12rem;background:white;border:1px solid var(--line);box-shadow:0 .18rem .5rem #143b3207;overflow:hidden}
+.titlebar{justify-content:space-between;padding:1rem 1.45rem;border-bottom:1px solid var(--line)}
+.titlebar p{margin-top:.15rem}
+#meter{display:flex;gap:.42rem;align-items:center;font-size:1.22rem;font-weight:700;white-space:nowrap}
+#meter i{display:block;width:1.02rem;height:1.02rem;border-radius:50%;border:2px solid #adc7c1}
+#meter i.on{background:var(--green);border-color:var(--green)}
+#meter span{margin-left:.4rem}
+#surface{position:relative;flex:1;min-height:8rem;overflow:hidden;background-image:radial-gradient(#dfeae7 .075rem, transparent .075rem);background-size:1.35rem 1.35rem}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;z-index:2}
+#guide{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:.85rem;color:#597a79;pointer-events:none;font-size:1.1rem;font-weight:600}
+#guide .wave{width:14rem;max-height:14vh;height:5rem;stroke-width:5;stroke-dasharray:1 12;color:#92b8b2}
+#guide .hand{height:min(19vh,9rem);width:auto;stroke:#3d6269;stroke-width:2.7;fill:#f5faf9}
+#guide .hand .zone{fill:#3472ff24;stroke:#205cde;stroke-width:4}
+#guide .hand .crease{stroke:#90aba9;stroke-width:1.8;fill:none}
+#guide[data-spot="1"] .wave,#guide[data-spot="2"] .wave,#guide:not([data-spot="1"]) .edge,#guide:not([data-spot="2"]) .base,#guide[data-spot="0"] .hand,#guide[data-spot="3"] .hand{display:none}
+#guide[data-spot="1"],#guide[data-spot="2"]{color:#174ca4;gap:.45rem}
+#cursor{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-50%);border:2px solid #478f88;border-radius:.55rem;box-shadow:0 .08rem .5rem #17433c38;background:repeating-linear-gradient(90deg,#e0f3f1cf 0%,#e0f3f1cf 13%,#b8dcdad6 14%,#b8dcdad6 22%);opacity:.88}
+.readout{background:#f8fbfa;padding:.78rem 1.35rem;border-top:1px solid var(--line);min-height:3.1rem;color:var(--muted);font-size:1rem}
+#signal{font-weight:700;color:var(--green)}#signal.warn,.warn{color:var(--gold)}
+#stats{font-weight:550;margin-left:auto}
+footer{min-height:3.25rem;gap:.7rem}
+#result .panel{padding:1rem 1.45rem;justify-content:space-evenly;gap:.64rem}
+#result h2{margin-bottom:.15rem}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:1.09rem}
+th,td{padding:.68rem .58rem;border-bottom:1px solid #dfe9e6;line-height:1.38}
+thead th{font-weight:600;font-size:.94rem;color:var(--muted);background:#f0f6f5}
+td:last-child{font-weight:650;color:var(--green)}
+td.warn:last-child{color:var(--gold)}
+#conclusion{padding:.8rem 1rem;background:#e6f7ef;color:#035c4e;border-radius:.75rem;line-height:1.55;font-weight:650}
+#conclusion.warn{background:#fff2dd;color:#7e4209}
+.sub{font-size:.9rem}#env{padding-left:.1rem}
+#fs:empty{display:none}
+@media(max-height:740px){.titlebar{padding:.6rem 1.2rem}#result .panel{padding:.6rem 1.1rem;gap:.3rem}td,th{padding:.47rem}.readout{padding:.45rem 1.1rem;min-height:2.7rem}nav button{min-height:3rem}}
+@media(max-width:1000px){header small{display:none}nav button{padding-inline:.5rem}nav small{font-size:.74rem}.num{min-width:1.65em;height:1.65em}footer{gap:.4rem}button{padding-inline:.75rem}#result .panel{overflow:auto;justify-content:flex-start}table{font-size:.99rem}}
+@media(max-width:780px){main{height:auto;min-height:100dvh;padding:.65rem}header h1{font-size:1.25rem}#mark{width:2rem;height:2rem}nav{display:grid;grid-template-columns:1fr 1fr}#surface{min-height:37vh}.titlebar,.readout,footer{flex-wrap:wrap;gap:.4rem}.titlebar h2{font-size:1.28rem}.titlebar p{font-size:.98rem}#meter{font-size:1rem}#stats{margin-left:0}footer button{flex:1}#result .panel{padding:.6rem;flex:1 0 auto}#result{min-height:auto}#tablebox{overflow-x:auto}table{font-size:.86rem;min-width:40rem}#fs{font-size:0;padding:.42rem}#fs svg{width:1.35rem;height:1.35rem}}
+</style></head><body>
+<main>
+<header>
+  <div id="mark"><svg viewBox="0 0 32 32"><path d="M6 21 18 6q1.5-2 3.5-.5l6 5q2 1.5.5 3.5L17 27H12l-6-5Z M12 14l11 9M17 27h10M3 11l6-7M3 17l4-5"/></svg></div>
+  <h1>手掌板擦實測</h1><small>BenQ RE8603　／　Windows + Chrome　／　雙部位版</small>
+  <button id="fs" class="push quiet" aria-label="切換全螢幕"></button>
+</header>
+<section id="test">
+<nav id="steps" aria-label="選擇測試動作"></nav>
+<div class="panel">
+<div class="titlebar"><div><h2 id="task"></h2><p id="how"></p></div><div id="meter"></div></div>
+<div id="surface">
+  <div id="guide" data-spot="0">
+  <svg aria-hidden="true" class="hand" viewBox="0 0 164 180">
+   <path d="M49 171 L47 153 C28 137 19 116 19 91 L10 53 Q8 43 17 42 Q24 40 28 49 L40 81 L27 28 Q25 18 35 16 Q44 14 47 26 L60 73 L53 15 Q52 5 62 4 Q71 3 73 15 L81 72 L83 25 Q83 15 93 15 Q102 15 102 26 L103 88 Q104 94 110 90 L126 69 Q138 54 148 65 Q151 69 144 80 L130 105 Q125 116 120 129 Q115 143 105 154 L106 171"/>
+   <path class="crease" d="M34 91 Q56 81 84 94 M52 111 Q66 96 97 95 M99 99 Q73 112 77 141 M63 154 Q78 150 93 153"/>
+   <path class="zone edge" d="M22 89 Q30 82 42 88 C52 94 49 110 55 126 Q62 145 51 150 Q41 154 31 137 Q20 117 22 89Z"/>
+   <path class="zone base" d="M103 94 Q119 85 126 101 C128 115 112 147 97 151 Q79 154 78 133 Q80 106 103 94Z"/>
+  </svg><svg class="wave" viewBox="0 0 260 85"><path d="M10 53 Q 38 -9 73 43 T137 43 T202 43 Q225 78 250 26"/></svg><span>在白色區域任意劃線</span></div>
+  <canvas id="pad" aria-label="觸控測試區"></canvas><div id="cursor" hidden></div>
+</div>
+<div class="readout" aria-live="polite"><span id="signal"></span><span id="stats"></span></div>
+</div>
+<footer id="collect"><button id="again">重測這一項</button><button id="missing">完全沒反應</button><button class="push quiet" id="skip">略過</button><button id="overview">看結果</button><button id="next" class="strong">下一項　→</button></footer>
+<footer id="practice" hidden><button id="undo">上一步</button><button id="redraw">重放例圖</button><button class="push strong" id="back">回到結果</button></footer>
+</section>
+<section id="result" hidden>
+<div class="panel">
+<div><h2>觸控測試結果</h2><p id="env"></p></div>
+<div id="tablebox"><table><thead><tr><th>動作</th><th>可用次數</th><th>輸入類型</th><th>接觸長邊範圍</th><th>最多同時</th><th>初步判斷</th></tr></thead><tbody id="records"></tbody></table></div>
+<div id="conclusion"></div>
+<p class="sub">範圍取每次滑動中間 80% 的接觸長邊值，單位為 CSS 像素。滑鼠、被取消或多點的動作不拿來校準。</p>
+<p class="sub">可拍下這一頁，或下載文字報告。資料只留在本機，報告不含筆跡和座標。</p>
+</div>
+<footer><button id="edit">回到測試</button><button id="save" class="push">下載文字報告</button><button id="try" class="strong">自由試寫、試擦　→</button></footer>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const steps=[
+ ['食指','用食指畫三條波浪線','每畫一條就抬手。分別試平常速度、快寫、稍微斜著寫。'],
+ ['小指側掌緣','輕握拳，用小指側的厚掌緣來回擦','用小指下方、手掌外側的肉墊輕擦三次。每次來回後抬手。'],
+ ['大拇指下方多肉處','用大拇指下方多肉處來回擦','用大拇指根部靠近手腕的掌肉輕擦三次。拇指尖抬起，每次來回後抬手。'],
+ ['觸控筆','用平常寫字的筆尖畫三條線','每畫一條就提筆。沒有帶筆，請按下方的「略過」。']
+];
+const fresh=()=>({trials:[],note:'',mouse:0});
+const groups=steps.map(fresh), pad=$('pad'), ctx=pad.getContext('2d');
+let step=0,mode='cal', session=null, marks=[], params=[],calRatio=null,ratioChanged=false;
+let W=0,H=0,frame=0;
+const round=x=>Math.round(x*100)/100;
+function quant(vals,k){
+  if(!vals.length)return 0;
+  const a=vals.slice().sort((a,b)=>a-b);
+  return round(a[Math.floor((a.length-1)*k)]);
+}
+const span=vals=>[quant(vals,.1),quant(vals,.5),quant(vals,.9)];
+const good=g=>g.trials.filter(t=>t.ok);
+const names=ts=>[...new Set(ts.flatMap(t=>t.types))].join('、')||'—';
+const count=i=>good(groups[i]).length;
+const num=n=>Number.isFinite(n)?String(round(n)):'—';
+const fmt=a=>num(a[0])+(a[2]!==a[0]?'～'+num(a[2]):'');
+function say(s,b='',warn=false){
+  $('signal').textContent=s;$('signal').className=warn?'warn':'';$('stats').textContent=b;
+}
+function fsLabel(){
+  const title=document.fullscreenElement?'退出全螢幕':'全螢幕';
+  $('fs').innerHTML='<svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>'+title;
+}
+if(document.fullscreenEnabled){
+  fsLabel(); document.addEventListener('fullscreenchange',fsLabel);
+  $('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('請按 F11 切換全螢幕。')}};
+}
+function info(){
+  $('steps').querySelectorAll('button').forEach((b,i)=>{
+    const g=groups[i],n=count(i);
+    b.classList.toggle('complete',n>=3);b.setAttribute('aria-current',step===i?'step':'false');
+    b.firstChild.textContent=n>=3?'✓':i+1;
+    b.lastChild.textContent=g.note||(n>=3?'完成':n?n+' / 3':i===3?'可略過':'');
+  });
+  let n=count(step);
+  $('meter').innerHTML=[0,1,2].map(i=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'<span>'+n+' / 3 次</span>';
+  $('next').disabled=n<3;
+  $('next').textContent=step===3?'完成測試　→':'下一項　→';
+  $('missing').disabled=groups[step].trials.length>0;
+  $('skip').textContent=groups[step].trials.length||n?'保留並繼續':'略過';
+  $('skip').hidden=n>=3;
+  $('overview').hidden=step===3&&n>=3;
+}
+steps.forEach(([label],i)=>{
+ const b=document.createElement('button');b.innerHTML='<span class="num"></span>'+label+'<small></small>';
+ b.onclick=()=>show(i);$('steps').appendChild(b);
+});
+function show(i){
+  if(session)return;
+  step=i;mode='cal';$('test').hidden=false;$('result').hidden=true;
+  $('steps').hidden=$('collect').hidden=$('meter').hidden=false;$('practice').hidden=true;
+  $('task').textContent=steps[i][1];$('how').textContent=steps[i][2];
+  $('guide').dataset.spot=i;
+  $('guide').querySelector('span').textContent=i===1||i===2?'用藍圈處擦，量測時會留下測試線':'在白色區域任意劃線';
+  marks=[];info();size();
+  const n=count(i), t=groups[i].trials.length;
+  say(n>=3?'已量到三次，可繼續下一項':n?'還需 '+(3-n)+' 次':i===1||i===2?'量測時會留線，完成後可自由試擦':'在大屏上直接劃線', t?'已記錄 '+t+' 次':'劃完抬手，再看下方數字');
+}
+function advance(){if(!session){if(step===3)results();else show(step+1)}}
+$('again').onclick=()=>{if(!session){groups[step]=fresh();show(step);
+ if(groups.every(g=>!g.trials.length)){calRatio=null;ratioChanged=false}}};
+$('next').onclick=advance;
+$('skip').onclick=()=>{if(session)return;const g=groups[step];if(!g.trials.length)g.note='略過';advance()};
+$('missing').onclick=()=>{if(session||groups[step].trials.length)return;groups[step].note='沒反應';advance()};
+$('overview').onclick=()=>results();$('edit').onclick=()=>show(step);
+$('try').onclick=()=>practice();$('back').onclick=()=>results();
+$('undo').onclick=()=>{if(!session){marks.pop();redraw();say('已復原上一次動作')}};
+$('redraw').onclick=()=>{if(!session){marks=[];redraw();say('已放回三條波浪線')}};
+function size(){
+ if($('test').hidden)return;
+ const r=pad.getBoundingClientRect();
+ if(r.width<1||r.height<1)return;
+ W=r.width;H=r.height;
+ const k=Math.min(devicePixelRatio||1,2,4600/W,2700/H);
+ pad.width=Math.round(W*k);pad.height=Math.round(H*k);ctx.setTransform(pad.width/W,0,0,pad.height/H,0,0);
+ redraw();
+}
+function draw(a,start=0){
+ const pts=a.pts;
+ if(!pts.length)return;
+ ctx.save();ctx.lineWidth=a.erase?a.width:Math.max(3,Math.min(W,H)*.009);
+ ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=a.color||'#14354a';
+ if(a.erase)ctx.globalCompositeOperation='destination-out';
+ ctx.beginPath();
+ for(let j=start;j<pts.length;j++){
+  const [x,y]=pts[j];if(j===start)ctx.moveTo(x*W,y*H);else ctx.lineTo(x*W,y*H);
+ }
+ if(pts.length===1)ctx.lineTo(pts[0][0]*W+.1,pts[0][1]*H);
+ ctx.stroke();ctx.restore();
+}
+function redraw(){
+ ctx.clearRect(0,0,W,H);
+ $('guide').hidden=mode==='try'||!!marks.length||!!session;
+ $('undo').disabled=!marks.length;
+ if(mode==='try'){
+   for(let j=0;j<3;j++){
+     const pts=Array.from({length:181},(_,i)=>[.23+.54*i/180,.23+j*.27+.062*Math.sin(i*.125+j*.5)]);
+     draw({pts});
+   }
+ }
+ for(const a of marks)draw(a);
+}
+const labelType=v=>({touch:'觸控',pen:'筆',mouse:'滑鼠'})[v]||'其他';
+function summarize(s){
+ const all=s.samples, moved=all.filter(e=>e.move&&e.main), rows=moved.length?moved:all;
+ const collect=key=>span(rows.map(row=>row[key]));
+ const types=[...new Set(all.map(row=>row.type))];
+ const valid=types.every(t=>t==='touch'||t==='pen');
+ const issues=s.stop?'中斷或取消':!valid?'其他輸入':s.n>1?'多點觸控':s.contacts>1?'多段接觸':
+     moved.length<3||s.length<30?'滑動太短':'';
+ return {ok:!issues,issue:issues,types,peak:s.n,contacts:s.contacts,primary:[...new Set(all.map(r=>r.primary))],
+  samples:all.length,moves:moved.length,width:collect('w'),height:collect('h'),long:collect('long'),short:collect('short'),
+  pressure:collect('p'),buttons:[...new Set(all.map(r=>r.buttons))],button:[...new Set(all.map(r=>r.button))],
+  eraser:rows.length>0&&rows.every(a=>a.eraser),cancelled:s.stop||''};
+}
+function finish(){
+ const s=session;if(!s)return;
+ session=null;$('cursor').hidden=true;
+ if(mode==='try'){
+   if(s.stop||s.n>1||s.hold||!s.mark.pts.length){
+     redraw();say(s.stop?'這次接觸中斷，已取消':s.n>1?'同時碰到多點，這次不落筆':'沒有足夠訊號，這次不落筆','',true);
+   }else{
+     marks.push(s.mark);$('undo').disabled=false;
+     say(s.mark.erase?'已局部擦除，抬手後可直接寫':'已寫入試寫區','下一筆會重新判斷');
+   }
+   return;
+ }
+ const t=summarize(s),g=groups[step];g.note='';g.trials.push(t);
+ if(t.ok){
+  if(calRatio===null)calRatio=window.devicePixelRatio;
+  if(calRatio!==window.devicePixelRatio)ratioChanged=true;
+  marks.push(s.mark);
+ }
+ info();redraw();
+ const n=count(step);
+ const stats=t.types.map(labelType).join('、')+'　'+t.width[1]+' × '+t.height[1]+' px　最多 '+t.peak+' 點';
+ say(!t.ok?t.issue+'，請再劃一次或保留紀錄':n>=3?'已量到三次，請按「'+(step===3?'完成測試':'下一項')+'」':'收到第 '+n+' 次，請再'+(step===1||step===2?'擦一次':'劃一條'),stats,!t.ok);
+}
+function abort(reason){if(session){session.stop=reason;finish()}}
+function sample(e,moving){
+ const s=session;if(!s||!s.active.has(e.pointerId))return;
+ const w=e.width,h=e.height,main=e.pointerId===s.id;
+ const row={w,h,move:moving,main,primary:e.isPrimary,long:Math.max(w,h),short:Math.min(w,h),
+   eraser:e.button===5||!!(e.buttons&32),p:e.pressure,type:e.pointerType,buttons:e.buttons,button:e.button};
+ s.samples.push(row);
+ if(!main||s.n>1)return;
+ const x=e.clientX-s.rect.left,y=e.clientY-s.rect.top,pts=s.mark.pts,prev=pts.at(-1);
+ if(prev)s.length+=Math.hypot(prev[0]*W-x,prev[1]*H-y);
+ pts.push([x/W,y/H]);
+ if(mode==='try'){
+   if(!s.choice){
+    if(row.type!=='mouse'&&params.length){
+      if(!moving||pts.length<4||s.length<8)return;
+      const recent=s.samples.slice(-3);
+      // Either palm profile may erase. The two palm sites need only differ from writing, not from each other.
+      const hit=params.some(rule=>rule.type===row.type&&recent.every(q=>rule.key==='eraser'?q.eraser:q[rule.key]>=rule.cut));
+      if(hit){s.mark.erase=true;s.mark.width=Math.max(42,Math.min(174,H*.22));}
+      else if(recent.some(q=>q.eraser||params.some(r=>r.type===row.type&&r.key!=='eraser'&&q[r.key]>=r.cut*.88))){
+        s.hold=true;return;
+      }
+    }
+    s.hold=false;s.choice=true;
+    say(s.mark.erase?'板擦':'畫筆','放手即結束這一筆');draw(s.mark);
+   }else draw(s.mark,Math.max(0,pts.length-2));
+   if(s.mark.erase){
+    const a=$('cursor');a.hidden=false;a.style.width=a.style.height=s.mark.width+'px';a.style.left=x+'px';a.style.top=y+'px';
+   }
+ }else{
+   draw(s.mark,Math.max(0,pts.length-2));
+   if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(s===session)say('正在量測，劃完請抬手',labelType(row.type)+'　'+num(w)+' × '+num(h)+' px')});
+ }
+}
+pad.addEventListener('pointerdown',e=>{
+ e.preventDefault();
+ if(e.pointerType==='mouse'&&(mode==='cal'||e.button!==0)){
+   if(!session&&mode==='cal'){groups[step].mouse++;say('只收到滑鼠訊號，請直接碰大屏','若已用手碰，按「完全沒反應」',true)}
+   return;
+ }
+ if(mode==='try'&&params.length&&calRatio!==window.devicePixelRatio){abort('縮放改變');results();return}
+ if(!session&&mode==='cal'&&count(step)>=3){say('這一項已完成，請繼續下一項');return}
+ if(!session){
+   session={id:e.pointerId,active:new Set(),samples:[],length:0,n:0,contacts:0,rect:pad.getBoundingClientRect(),
+    mark:{pts:[],color:mode==='cal'?'#007569':'#153d61'},hold:mode==='try'&&e.pointerType!=='mouse'&&params.length>0};
+   $('guide').hidden=true;
+ }
+ const s=session;s.active.add(e.pointerId);s.contacts++;s.n=Math.max(s.n,s.active.size);
+ try{pad.setPointerCapture(e.pointerId)}catch{}
+ sample(e,false);
+});
+pad.addEventListener('pointermove',e=>{
+ if(!session?.active.has(e.pointerId))return;
+ e.preventDefault();sample(e,true);
+});
+for(const ev of ['pointercancel','lostpointercapture','pointerup'])pad.addEventListener(ev,e=>{
+ if(!session?.active.has(e.pointerId))return;
+ if(ev!=='pointerup')session.stop=ev;
+ session.active.delete(e.pointerId);
+ if(!session.active.size)finish();
+});
+pad.oncontextmenu=e=>e.preventDefault();
+window.addEventListener('blur',()=>abort('視窗失焦'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)abort('視窗隱藏')});
+new ResizeObserver(()=>{abort('尺寸改變');size()}).observe(pad);
+
+function judge(i){
+ const g=groups[i],a=good(g),n=a.length;
+ if(g.note==='略過')return {note:'已略過'};
+ if(!g.trials.length&&g.mouse)return {note:'只收到滑鼠訊號'};
+ if(g.note)return {note:'未收到觸控'};
+ if(!g.trials.length)return {note:'尚未測試'};
+ if(g.trials.some(t=>t.cancelled))return {note:'接觸曾中斷'};
+ if(g.trials.some(t=>t.peak>1))return {note:'出現多點'};
+ if(n<3)return {note:'可用次數不足'};
+ if(new Set(a.flatMap(t=>t.types)).size!==1)return {note:'輸入類型不固定'};
+ if(ratioChanged||calRatio!==window.devicePixelRatio)return {note:'縮放已變，需重測'};
+ if(i===0||i===3)return {note:'書寫基準',base:true};
+ if(!judge(0).base)return {note:'需先測好食指'};
+ const type=a[0].types[0];
+ const base=[...good(groups[0]),...good(groups[3])].filter(t=>t.types.includes(type));
+ if(a.every(t=>t.eraser)&&!base.some(t=>t.eraser))return {note:'板擦訊號',rule:{type,key:'eraser'}};
+ if(!base.length)return {note:'需同類型書寫樣本'};
+ if(a.some(t=>t.long[1]<=1))return {note:'接觸尺寸不足'};
+ const list=[];
+ for(const key of ['long','short']){
+   const midBase=Math.max(...base.map(t=>t[key][1]));
+   const high=Math.max(...base.map(t=>t[key][2]));
+   const low=Math.min(...a.map(t=>t[key][0]));
+   // Require a clear gap across all three repeated strokes. This is a trial heuristic.
+   if(midBase>1&&low>=high+Math.max(3,high*.4)) list.push({key,cut:round((low+high)/2),gap:round(low/high),type});
+ }
+ if(!list.length)return {note:'與書寫難區分'};
+ return {note:'可試自動擦除',rule:list.sort((l,r)=>r.gap-l.gap)[0]};
+}
+function analyze(){
+ const verdicts=steps.map((_,i)=>judge(i));params=verdicts.filter(d=>d.rule).map(d=>d.rule);
+ return verdicts;
+}
+function results(){
+ if(session)return;
+ mode='results';$('test').hidden=true;$('result').hidden=false;
+ const verdicts=analyze(), namesOK=steps.filter((_,i)=>verdicts[i].rule).map(a=>a[0]).join('、');
+ $('env').textContent='裝置像素比 '+num(devicePixelRatio)+'　／　瀏覽器回報最多 '+(navigator.maxTouchPoints||0)+' 個觸控點';
+ $('records').replaceChildren();
+ for(let i=0;i<steps.length;i++){
+   const g=groups[i],ts=g.trials,a=good(g);
+   const row=document.createElement('tr');
+   const lo=Math.min(...a.map(t=>t.long[0])),hi=Math.max(...a.map(t=>t.long[2]));
+   const entry=[steps[i][0],a.length+' / '+ts.length,
+     ts.length?names(ts):(g.mouse?'mouse':'—'),a.length?fmt([lo,0,hi])+' px':'—',
+     ts.length?Math.max(...ts.map(t=>t.peak))+' 點':'—',verdicts[i].note];
+   entry.forEach((val,j)=>{
+    const cell=document.createElement(j===0?'th':'td');cell.textContent=val;
+    if(j===5&&!verdicts[i].base&&!verdicts[i].rule)cell.className='warn';
+    row.appendChild(cell);
+   });$('records').appendChild(row);
+ }
+ let note;
+ if(params.length===2)note='兩處都可試擦。請用小指側掌緣擦左段、大拇指下方多肉處擦右段，再用食指續寫。';
+ else if(params.length===1)note='目前可試擦的部位是'+namesOK+'。另一處可回到測試重測。';
+ else if(ratioChanged||calRatio&&calRatio!==devicePixelRatio)note='測試期間縮放有改變。請重新整理，在相同縮放下測完所有動作。';
+ else if(!verdicts[0].base)note='需要三次穩定的食指書寫才能比較。請按「回到測試」，選食指重測。';
+ else note='目前無法穩定辨認板擦，試寫區不會自動擦除。可回到測試重測，或拍下這頁供判讀。';
+ if(params.length&&!verdicts[3].base)note+=' 觸控筆尚未確認。';
+ $('conclusion').textContent=note;$('conclusion').classList.toggle('warn',!params.length);
+ $('try').textContent=params.length?'自由試寫、試擦　→':'自由試寫　→';
+}
+function practice(){
+ analyze();mode='try';marks=[];
+ $('test').hidden=$('practice').hidden=false;$('result').hidden=$('collect').hidden=$('steps').hidden=$('meter').hidden=true;
+ $('task').textContent=params.length?'食指寫，換手勢擦，再繼續寫':'自由試寫';
+ const gestures=steps.filter((_,i)=>judge(i).rule).map(a=>a[0]).join('、');
+ $('how').textContent=params.length===2?'小指側掌緣擦左段，大拇指下方多肉處擦右段。抬手換食指續寫，誤擦可按「上一步」。':params.length?'用'+gestures+'擦三條線的中間，再用食指畫線。誤擦可按「上一步」。':'目前只開啟畫筆。請回到結果查看原因。';
+ say(params.length?'依剛才的測量自動判斷':'畫筆','試寫不會改動測試報告');
+ size();
+}
+$('save').onclick=()=>{
+ const verdicts=analyze();
+ const text=['BenQ RE8603　手掌板擦實測（雙部位版）', $('env').textContent, '視窗 '+innerWidth+' × '+innerHeight+' CSS px',
+  'Chrome 主版本 '+(navigator.userAgent.match(/Chrome\/(\d+)/)?.[1]||'不明')+'　Windows '+(navigator.userAgent.includes('Windows')?'是':'未確認'),
+  $('conclusion').textContent, '數值依序為第 10、50、90 百分位，寬高單位為 CSS 像素。',''];
+ groups.forEach((g,i)=>{
+   const v=verdicts[i];
+   text.push(steps[i][0]+'　'+v.note+'　可用 '+count(i)+' / '+g.trials.length+'　滑鼠 '+g.mouse+' 次'+(v.rule?'　試用條件 '+JSON.stringify(v.rule):''));
+   g.trials.forEach((t,j)=>text.push('  第 '+(j+1)+' 次　'+(t.ok?'可用':t.issue)+'　'+JSON.stringify(t)));
+   text.push('');
+ });
+ text.push('這是本機觀察結果，未納入試寫區操作。');
+ const uri=URL.createObjectURL(new Blob(['\ufeff'+text.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.href=uri;a.download='RE8603-手掌板擦雙部位測試結果.txt';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(uri),15000);
+};
+show(0);
+</script></body></html>
